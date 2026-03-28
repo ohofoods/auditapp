@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Plus+Jakarta+Sans:wght@300..700&display=swap");
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary: #fdbc0c yellow */
+    --primary: 0.81 0.185 83;
+    --primary-foreground: 0.2 0.055 35;
+
+    /* Background */
+    --background: 0.97 0.005 240;
+    --foreground: 0.2 0.055 35;
+
+    /* Card */
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.055 35;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.055 35;
+
+    /* Secondary */
+    --secondary: 0.93 0.01 240;
+    --secondary-foreground: 0.25 0.01 260;
+
+    /* Muted */
+    --muted: 0.93 0.008 240;
+    --muted-foreground: 0.52 0.01 260;
+
+    /* Accent */
+    --accent: 0.95 0.015 87;
+    --accent-foreground: 0.25 0.01 260;
+
+    /* Destructive */
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 1 0 0;
+
+    /* Border / Input / Ring */
+    --border: 0.88 0.01 240;
+    --input: 0.88 0.01 240;
+    --ring: 0.81 0.185 83;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - brand brown #361e14 */
+    --sidebar: 0.2 0.055 35;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.81 0.185 83;
+    --sidebar-primary-foreground: 0.2 0.055 35;
+    --sidebar-accent: 0.81 0.185 83;
+    --sidebar-accent-foreground: 0.2 0.055 35;
+    --sidebar-border: 0.27 0.06 35;
+    --sidebar-ring: 0.81 0.185 83;
+
+    /* Charts */
+    --chart-1: 0.81 0.185 83;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.72 0.12 145;
+    --chart-4: 0.6 0.18 320;
+    --chart-5: 0.55 0.15 35;
+  }
+
+  .dark {
+    /* Standard neutral dark mode - no branding colors */
+    --background: 0.145 0 0;
+    --foreground: 0.985 0 0;
+
+    --card: 0.205 0 0;
+    --card-foreground: 0.985 0 0;
+
+    --popover: 0.205 0 0;
+    --popover-foreground: 0.985 0 0;
+
+    --primary: 0.985 0 0;
+    --primary-foreground: 0.205 0 0;
+
+    --secondary: 0.269 0 0;
+    --secondary-foreground: 0.985 0 0;
+
+    --muted: 0.269 0 0;
+    --muted-foreground: 0.708 0 0;
+
+    --accent: 0.269 0 0;
+    --accent-foreground: 0.985 0 0;
+
+    --destructive: 0.396 0.141 25.723;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.269 0 0;
+    --input: 0.269 0 0;
+    --ring: 0.439 0 0;
+
+    /* Sidebar stays brand brown in dark mode */
+    --sidebar: 0.2 0.055 35;
+    --sidebar-foreground: 1 0 0;
+    --sidebar-primary: 0.81 0.185 83;
+    --sidebar-primary-foreground: 0.2 0.055 35;
+    --sidebar-accent: 0.81 0.185 83;
+    --sidebar-accent-foreground: 0.2 0.055 35;
+    --sidebar-border: 0.27 0.06 35;
+    --sidebar-ring: 0.81 0.185 83;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* Brand button - adapts for dark mode */
+.btn-brand {
+  background-color: #fdbc0c !important;
+  color: #361e14 !important;
+}
+.dark .btn-brand {
+  background-color: oklch(0.269 0 0) !important;
+  color: oklch(0.985 0 0) !important;
+}
+
+/* Brand icon - adapts for dark mode */
+.icon-brand {
+  color: #361e14;
+}
+.dark .icon-brand {
+  color: #94a3b8;
+}
+
+/* Brand badge - adapts for dark mode */
+.badge-brand {
+  background-color: #361e14 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+.dark .badge-brand {
+  background-color: oklch(0.269 0 0) !important;
+  color: oklch(0.985 0 0) !important;
+}
+
+/* Table header brand styling - light mode only */
+:root:not(.dark) .th-brand {
+  background-color: #fdbc0c !important;
+  color: #361e14 !important;
+}
+:root:not(.dark) .tr-brand-header {
+  background-color: #fdbc0c !important;
+}
+
+/* Light-mode icon colors */
+:root:not(.dark) [data-light-icon="key"] {
+  color: #22c55e !important;
+}
+:root:not(.dark) [data-light-icon="pencil"] {
+  color: #3b82f6 !important;
+}
+:root:not(.dark) [data-light-icon="eraser"] {
+  color: #a855f7 !important;
+}
+:root:not(.dark) [data-light-icon="trash"] {
+  color: #ef4444 !important;
+}
+:root:not(.dark) [data-light-icon="deactivate"] {
+  color: #6b7280 !important;
+}
